@@ -60,7 +60,7 @@ flight-radar-dashboard
 ### 1️⃣ Clone the repository
 
 ```
-git clone https://github.com/yourusername/flight-radar-dashboard.git
+git clone https://github.com/Hamzakiry/Flight-Radar-Analytics-Dashboard.git
 cd flight-radar-dashboard
 ```
 
@@ -115,4 +115,4 @@ It is intended for educational purposes only.
 Hamza Kiry
 AI & Big Data Student
 
-GitHub: https://github.com/yourusername
+GitHub: https://github.com/Hamzakiry
