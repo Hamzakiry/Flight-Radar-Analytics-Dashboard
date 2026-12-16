@@ -1,12 +1,21 @@
 # Suivi des vols — Nador El Aroui
 
-Application pédagogique de consultation de vols. **Nouvelle version Flutter/Dart** avec interface simple, recherche, filtres et fiche de détail.
+Petit projet pédagogique : afficher des vols sur une carte, consulter une liste, rechercher un vol et ouvrir sa fiche.
 
-> Contexte déclaré : stage d’un mois en août 2024. La version Flutter et les améliorations présentes sur cette branche sont une reprise après le stage, en décembre 2026. Elles ne prouvent pas une livraison Flutter en 2024 ni un usage opérationnel par l’aéroport.
+**Contexte déclaré par Hamza Kiry : stage d’un mois en 2023.** Cette nouvelle version Flutter/Dart a été réalisée après le stage, en décembre 2026. Les captures montrent cette reprise actuelle et ne sont pas des captures historiques du stage.
 
-## Lancer la version Flutter
+## Fonctions
 
-Flutter 3.13.2 / Dart 3.1.0 ont été utilisés pour la vérification locale. Les versions des dépendances résolues sont conservées dans `pubspec.lock`.
+- Carte centrée sur Nador El Aroui, avec des repères d’avions.
+- Liste des vols et recherche par numéro, compagnie ou aéroport.
+- Fiche simple : compagnie, trajet, appareil, altitude et vitesse.
+- Présentation adaptée au téléphone et à l’ordinateur.
+
+La démonstration utilise cinq vols fictifs embarqués en JSON. Le fond OpenStreetMap nécessite Internet ; la liste, la recherche et les fiches restent utilisables sans service de vols. Il n’y a pas de connexion à un fournisseur de vols dans cette version Flutter.
+
+## Lancer
+
+Flutter 3.13.2 / Dart 3.1.0 ont été utilisés ici.
 
 ```sh
 cd flutter_app
@@ -14,41 +23,26 @@ flutter pub get
 flutter run -d chrome --web-renderer html
 ```
 
-Sous Windows, double-cliquer sur `start-flutter.cmd`. Pour Android : brancher un appareil autorisé, puis lancer `flutter run -d <identifiant>` depuis `flutter_app`. Un APK de débogage a été compilé avec succès avec Java 17 (Gradle 7.5). Son exécution sur un téléphone physique reste à vérifier. Ce fichier de test n’est pas une version signée pour publication sur un magasin.
+Sous Windows : double-cliquer sur `start-flutter.cmd`. Pour Android : brancher un appareil autorisé, puis lancer `flutter run -d <identifiant>` depuis `flutter_app`. Un APK de débogage est compilé avec Java 17 ; l’exécution sur un téléphone physique reste à vérifier.
 
-## Fonctionnalités vérifiées
+## Captures réelles de la reprise Flutter
 
-- Cinq vols fictifs en JSON embarqué, démonstration disponible hors ligne.
-- Recherche par vol, compagnie ou aéroport ; filtres arrivée, départ et en vol.
-- Sélection d’un vol dans la liste ou sur la carte ; informations de trajet et d’appareil.
-- Altitude en pieds, vitesse en nœuds, coordonnées et date d’observation UTC.
-- Vue de positions simplifiée hors ligne ; fond OpenStreetMap optionnel avec Internet.
-- Interface adaptative téléphone / ordinateur, sans compte ni clé API pour la démonstration.
-- Client HTTP optionnel avec timeout et erreurs visibles, via le [contrat JSON](docs/API_CONTRACT.md).
+![Carte et liste de vols fictifs sur ordinateur](docs/screenshots/flutter-desktop-map.png)
 
-Le fond cartographique est indépendant de la source de vols : une carte en ligne ne transforme pas les vols fictifs en données réelles. Les trajectoires ne sont pas animées artificiellement.
+![Application Flutter sur téléphone](docs/screenshots/flutter-mobile.png)
 
-## Captures réelles de la nouvelle version
-
-Les images ci-dessous sont des captures du programme exécuté en décembre 2026. Les vols affichés sont fictifs.
-
-![Application Flutter sur ordinateur : carte et liste de vols fictifs](docs/screenshots/flutter-desktop-map.png)
-
-![Application Flutter sur téléphone : recherche et vue de positions hors ligne](docs/screenshots/flutter-mobile.png)
-
-## Architecture
+## Structure
 
 ```text
-JSON de démonstration / service HTTP optionnel
-                   |
-          FlightRepository (chargement)
-                   |
-            Flight (validation)
-                   |
-     Interface Flutter : carte, liste, détails
+flutter_app/
+  assets/demo_flights.json   # données fictives
+  lib/flight.dart           # modèle et validation
+  lib/repository.dart       # lecture du fichier
+  lib/main.dart             # carte, recherche, liste et fiche
+  test/                     # vérifications
+flightradar/                # client Python préexistant
+gui/                       # interface Python/PyQt5 préexistante
 ```
-
-La source historique Python se trouve dans `flightradar/` et `gui/`. L’application Flutter se trouve dans `flutter_app/`. Aucun code Streamlit/Pandas/Plotly n’est inclus : le README précédent annonçait des fonctions absentes. Il est conservé dans [la documentation historique](docs/README-python-original.md).
 
 ## Vérifications
 
@@ -59,30 +53,21 @@ flutter test
 flutter build web --web-renderer html --release
 ```
 
-Depuis la racine, pour les modèles et le client Python (sans réseau) :
+Depuis la racine : `python -m unittest discover -s flightradar/tests -v`.
+Les 9 tests Flutter et les 10 tests Python passent localement. Les tests Flutter couvrent les données, la recherche et la fiche aux largeurs 320, 390 et 1280 pixels. Les tests Python du client préexistant sont indépendants du réseau. Un workflow de vérification est préparé, mais n’a pas été exécuté sur GitHub.
 
-```sh
-python -m unittest discover -s flightradar/tests -v
-```
+## Version Python conservée
 
-Les 11 tests Flutter et les 10 tests Python passent localement. Le workflow GitHub Actions est préparé dans `.github/workflows/checks.yml` ; il n’a pas été exécuté sur GitHub.
-
-Les tests Flutter couvrent le parsing, les unités, les filtres, les coordonnées invalides, les doublons, les réponses HTTP et les parcours recherche/détail à 320, 390 et 1280 pixels.
-
-## Client Python préexistant
+Le dépôt préexistant contient une application Python/PyQt5, pas un tableau de bord Streamlit. Son README d’origine est conservé dans `docs/README-python-original.md`. Les appels réseau, la recherche, la carte et les tâches de l’interface Python ont reçu des corrections ; son exécution GUI et son accès aux données externes n’ont pas été validés ici.
 
 ```sh
 python -m venv .venv
-# activer cet environnement selon le système
+# activer l’environnement
 pip install -r requirements.txt
-# configurer GOOGLE_MAPS_API_KEY avec votre propre clé autorisée
+# configurer GOOGLE_MAPS_API_KEY
 python -m gui.main
 ```
 
-Le client Python utilise PyQt5, QtWebEngine et Google Maps. Les délais réseau, l’encodage de recherche, la lecture des limites de carte, le chargement des logos et le passage des résultats réseau vers l’interface ont été revus. Les positions sont reçues périodiquement, puis extrapolées entre deux observations dans ce client historique. Son démarrage GUI et ses sources réseau externes n’ont pas été validés ici.
+Les crédits préexistants, dont Alexandr Bagirov dans l’aide du client Python, sont conservés. Voir [le périmètre et la chronologie](docs/PROJECT_SCOPE.md).
 
-## Périmètre et contribution
-
-Voir [la chronologie et le périmètre](docs/PROJECT_SCOPE.md) pour distinguer le contexte de stage, le code préexistant et les ajouts actuels. Le code Python préexistant mentionne Alexandr Bagirov dans son aide de lancement ; ces crédits sont conservés. La reprise actuelle Flutter est réalisée pour le portfolio de Hamza Kiry.
-
-Projet pédagogique : ni outil de navigation aérienne, ni système officiel de l’aéroport. Historique analytique, IA prédictive et intégration SAP ne font pas partie de cette version.
+Ce projet n’est pas présenté comme un système officiel utilisé par l’aéroport.

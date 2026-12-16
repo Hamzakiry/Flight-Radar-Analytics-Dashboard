@@ -1,39 +1,22 @@
-# Périmètre et chronologie
+# Périmètre simple et chronologie
 
-Le contexte déclaré par Hamza Kiry est un stage d'un mois à l'aéroport Nador El Aroui, en août 2024.
-Le contenu exact livré pendant ce stage n'a pas été retrouvé dans un dépôt Flutter historique.
-Le code Python/PyQt5 préexistant et le README d'origine sont conservés pour la traçabilité.
+Hamza Kiry indique un stage d’un mois à Nador El Aroui en **2023**. Cette date remplace ses indications précédentes. Le mois exact et le livrable historique restent à confirmer avant toute modification du CV.
 
-## Amélioration actuelle, après le stage
+La version Flutter/Dart ajoutée ici est une reprise en décembre 2026. Les nouvelles fonctionnalités et captures ne doivent pas être attribuées rétroactivement au stage.
 
-Cette branche ajoute une nouvelle application Flutter/Dart en décembre 2026.
-Ses captures et ses tests montrent cette reprise actuelle, pas une livraison de 2024.
-Le projet peut illustrer la progression depuis le stage sans attribuer les ajouts au passé.
+## Quatre fonctions seulement
 
-## Un périmètre raisonnable pour un projet de découverte d'un mois
+1. Afficher une carte et des avions.
+2. Afficher une liste de vols.
+3. Rechercher un vol, une compagnie ou un aéroport.
+4. Consulter la fiche d’un vol.
 
-- Consultation de vols et positions, recherche et filtres simples.
-- Fiche d'un vol, coordonnées, altitude en pieds et vitesse en nœuds.
-- Démonstration autonome avec cinq vols fictifs, clairement signalés.
-- Validation des données, erreurs réseau, tests et documentation de lancement.
+Les données de démonstration sont fictives. Il n’y a ni analytique, ni IA, ni prédiction de retard, ni historique SQLite, ni service de vols connecté, ni rafraîchissement automatique dans la version Flutter. Le style utilise des composants Material simples et aucune animation décorative.
 
-Les fonctionnalités ne sont pas présentées comme une solution utilisée par l'aéroport.
-Il n'y a ni prédiction de retards, ni intégration au système de l'aéroport, ni IA entraînée,
-ni historique analytique, ni chaîne Big Data dans cette version.
+## Présentation suggérée
 
-## Pour aller plus loin ensuite
+**Suivi des vols — reprise Flutter/Dart d’un projet de stage**
 
-1. Confirmer les fonctionnalités et technologies du livrable de stage d'origine.
-2. Brancher un fournisseur de vols autorisé via un service backend normalisant les données.
-3. Ajouter un historique local SQLite et un export si un besoin concret le justifie.
-4. Mesurer les comportements sur appareil Android et avec une connexion instable.
+Application simple de consultation de vols : carte, recherche, liste et détail. Reprise actuelle à partir du contexte d’un stage d’un mois à Nador El Aroui en 2023. Démonstration avec des données fictives.
 
-## Présentation sur le portfolio
-
-Titre suggéré : **Suivi des vols à Nador — reprise Flutter/Dart d'un projet de stage**.
-
-Description : Application pédagogique de consultation de vols : recherche, filtres,
-positions et détails. Nouvelle version Flutter/Dart développée après un stage d'un mois
-à Nador El Aroui (août 2024). Démonstration avec données fictives et mode hors ligne.
-
-Ne pas utiliser les nouvelles captures comme preuves d'un déploiement ou d'un travail livré en 2024.
+Le code Python préexistant et son README d’origine sont conservés. La version Flutter et ses captures sont des ajouts actuels. Aucun déploiement opérationnel à l’aéroport n’est revendiqué.

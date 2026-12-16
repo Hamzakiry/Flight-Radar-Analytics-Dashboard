@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:nador_flight_monitor/flight.dart';
 import 'package:nador_flight_monitor/repository.dart';
 
@@ -47,23 +45,5 @@ void main() {
               'flights': [sample(), sample()]
             })),
         throwsFormatException);
-  });
-  test('HTTP data is decoded with explicit units', () async {
-    final repo = FlightRepository(
-        client: MockClient((_) async => http.Response(raw, 200,
-            headers: {'content-type': 'application/json; charset=utf-8'})));
-    final flights =
-        await repo.load(demo: false, endpoint: 'https://example.test/flights');
-    expect(flights.first.speedKt, 320);
-    expect(flights.first.observedAt.isUtc, isTrue);
-    repo.close();
-  });
-  test('HTTP failure surfaces without substituting demo data', () async {
-    final repo = FlightRepository(
-        client: MockClient((_) async => http.Response('', 503)));
-    await expectLater(
-        repo.load(demo: false, endpoint: 'https://example.test/flights'),
-        throwsException);
-    repo.close();
   });
 }
