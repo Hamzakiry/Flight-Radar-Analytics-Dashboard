@@ -102,3 +102,7 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Flutter application source must not inherit the Python packaging exclusion.
+!flutter_app/lib/
+!flutter_app/lib/**
