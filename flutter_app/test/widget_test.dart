@@ -7,8 +7,9 @@ import 'dart:io';
 
 class FixtureRepository extends FlightRepository {
   @override
-  Future<List<Flight>> load() async => FlightRepository.decode(
-      File('assets/demo_flights.json').readAsStringSync());
+  Future<List<Flight>> load({bool demo = false}) async =>
+      FlightRepository.decode(
+          File('assets/demo_flights.json').readAsStringSync());
 }
 
 void main() {
@@ -18,8 +19,8 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(
-          FlightApp(repository: FixtureRepository(), mapTiles: false));
+      await tester.pumpWidget(FlightApp(
+          repository: FixtureRepository(), mapTiles: false, initialDemo: true));
       await tester.pumpAndSettle();
       expect(find.text('Démonstration - données fictives'), findsOneWidget);
       expect(find.text('5 vol(s) affiché(s)'), findsOneWidget);

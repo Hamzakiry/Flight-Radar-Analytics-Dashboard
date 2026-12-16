@@ -4,11 +4,13 @@ Voir le [README principal](../README.md) pour lancer la démonstration, consulte
 
 ```sh
 flutter pub get
-flutter run -d chrome --web-renderer html
 flutter test
+flutter build web --web-renderer html --release --pwa-strategy none
+cd ..
+python serve.py
 ```
 
 Android : Java 17 et SDK Android 33 pour la version Flutter 3.13.2 utilisée ici.
 Un APK debug a été compilé, mais aucun essai sur téléphone physique n’a été réalisé.
 
-Cette version est une reprise actuelle après un stage d’un mois en 2023. Les vols embarqués sont fictifs.
+Cette version est une reprise actuelle après un stage d’un mois en 2023. Le mode principal utilise OpenSky. Le mode Démo est signalé et utilise des vols fictifs. Le fond OpenStreetMap nécessite Internet.
