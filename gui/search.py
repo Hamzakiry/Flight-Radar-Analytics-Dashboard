@@ -1,4 +1,5 @@
 from functools import partial
+from gui.tasks import submit
 from urllib.request import urlopen, Request, HTTPError
 
 from PyQt5.QtCore import Qt
@@ -45,8 +46,23 @@ class SearchPanel(QWidget):
 
     def search(self):
         self.clear_search_results()
-        for result, result_type in \
-                self.parent().api.search(self.query_field.text()):
+        query = self.query_field.text().strip()
+        if not query:
+            return
+        self.button.setEnabled(False)
+        submit(lambda: list(self.parent().api.search(query)),
+               self.render_results, self.search_failed)
+
+    def search_failed(self, message):
+        self.button.setEnabled(True)
+        self.parent().show_error(message)
+        self.list.addWidget(QLabel('Search unavailable. Please retry.'))
+
+    def render_results(self, results):
+        self.button.setEnabled(True)
+        if not results:
+            self.list.addWidget(QLabel('No matching flights or airports.'))
+        for result, result_type in results:
             group = QGroupBox()
             column = QVBoxLayout()
             text = ''
@@ -67,11 +83,6 @@ class SearchPanel(QWidget):
             button.clicked.connect(partial(self.parent().open_search_result,
                                            result))
 
-            try:
-                column.addWidget(self.load_search_logo(result.icao[:3]),
-                                 alignment=Qt.AlignCenter)
-            except (HTTPError, AttributeError):
-                pass
             column.addWidget(label)
             column.addWidget(button)
             group.setLayout(column)
@@ -82,7 +93,7 @@ class SearchPanel(QWidget):
         data = urlopen(Request('https://www.flightradar24.com/'
                                'static/images/data/operators/'
                                '{}_logo0.png'.format(url),
-                               headers=HEADERS)).read()
+                               headers=HEADERS), timeout=10).read()
 
         label = QLabel()
         image = QImage()

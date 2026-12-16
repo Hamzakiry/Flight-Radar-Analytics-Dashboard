@@ -1,6 +1,7 @@
 import json
 import logging
 from urllib.request import urlopen, Request
+from urllib.parse import quote
 
 from flightradar.coordinates import Area
 from flightradar.models.airport import Airport
@@ -28,7 +29,8 @@ SEARCH_TYPES = {'airport': Airport,
 
 class API:
     """Main API class for FlightRadar24 interaction."""
-    def __init__(self):
+    def __init__(self, timeout=10):
+        self.timeout = timeout
         self.logger = logging.getLogger('API')
         self.logger.setLevel(logging.ERROR)
         log_handler = logging.StreamHandler()
@@ -40,10 +42,12 @@ class API:
     def get_area(self, area: Area):
         """Returns all available flights within the specified area."""
         self.logger.info('Getting flights in [{}]'.format(area))
-        req = Request(FLIGHTS_API_PATTERN.format(*area),
+        req = Request(FLIGHTS_API_PATTERN.format(
+                      area.northeast_lat, area.southwest_lat,
+                      area.southwest_lon, area.northeast_lon),
                       headers=HEADERS)
         return flights_to_json(self.parse_flights(
-            json.loads(urlopen(req).read().decode())))
+            json.loads(urlopen(req, timeout=self.timeout).read().decode())))
 
     @staticmethod
     def parse_flights(data: dict):
@@ -58,14 +62,14 @@ class API:
         self.logger.info('Getting info for flight {}'.format(flight_id))
         req = Request(FLIGHT_API_PATTERN.format(flight_id),
                       headers=HEADERS)
-        return DetailedFlight.create(json.loads(urlopen(req).read().decode()))
+        return DetailedFlight.create(json.loads(urlopen(req, timeout=self.timeout).read().decode()))
 
     def get_search_results(self, query: str, limit: int):
         """Retrieves search results for specified query."""
         self.logger.info('Processing search request: {}'.format(query))
-        req = Request(SEARCH_API_PATTERN.format(query, limit),
+        req = Request(SEARCH_API_PATTERN.format(quote(query.strip(), safe=""), limit),
                       headers=HEADERS)
-        return json.loads(urlopen(req).read().decode())['results']
+        return json.loads(urlopen(req, timeout=self.timeout).read().decode())['results']
 
     def search(self, query: str, limit: int = 10):
         return ((SEARCH_TYPES[result['type']].create_from_search(
@@ -74,4 +78,4 @@ class API:
             res_label=result.get('label'),
             **result), result['type'])
                 for result in self.get_search_results(query, limit)
-                if result['type'] not in ('schedule', 'aircraft', 'operator'))
+                if result.get('type') in ('airport', 'live'))

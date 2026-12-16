@@ -1,6 +1,7 @@
 import os
 import sys
 from threading import Lock
+from gui.tasks import submit
 from urllib.request import urlopen, HTTPError, Request
 
 from PyQt5.QtGui import QImage, QPixmap
@@ -28,7 +29,7 @@ ALT_LOGO_URL = ('https://www.flightradar24.com/'
 class MainWindow(QWidget):
     def __init__(self, initial_position):
         QWidget.__init__(self, parent=None)
-        self.setWindowTitle('flightradar24')
+        self.setWindowTitle('Suivi des vols - Nador (client Python)')
         self.resize(1400, 800)
 
         self.api = API()
@@ -64,37 +65,51 @@ class MainWindow(QWidget):
             self.details.widgets['registration'].setText(
                 'Registration: {}'.format(flight.registration))
             self.details.widgets['altitude'].setText(
-                'Altitude: {}'.format(str(flight.trail[0].altitude)))
+                'Altitude: {}'.format(str(flight.trail[0].altitude if flight.trail else 'N/A')))
             self.details.widgets['track'].setText(
-                'Track: {}'.format(str(flight.trail[0].heading)))
+                'Track: {}'.format(str(flight.trail[0].heading if flight.trail else 'N/A')))
             self.details.widgets['speed'].setText(
-                'Speed: {}'.format(str(flight.trail[0].speed)))
+                'Speed: {}'.format(str(flight.trail[0].speed if flight.trail else 'N/A')))
             self.details.widgets['latitude'].setText(
-                'Latitude: {}'.format(str(flight.trail[0].latitude)))
+                'Latitude: {}'.format(str(flight.trail[0].latitude if flight.trail else 'N/A')))
             self.details.widgets['longitude'].setText(str(
-                'Longitude: {}'.format(flight.trail[0].longitude)))
+                'Longitude: {}'.format(flight.trail[0].longitude if flight.trail else 'N/A')))
             self.load_airline_logo(flight.iata, flight.icao)
 
-    def load_airline_logo(self, iata: str, icao: str):
-        logo = (iata, icao)
+    def show_error(self, message):
+        self.setWindowTitle('Suivi des vols - service indisponible (dernières données conservées)')
+        print('Network error:', message)
 
+    def load_airline_logo(self, iata, icao):
+        logo = (iata, icao)
+        self.current_logo = logo
         if logo in self.logos:
             self.details.widgets['logo'].setPixmap(self.logos[logo])
+            return
 
-        try:
-            data = urlopen(LOGO_URL.format(iata, icao)).read()
-        except HTTPError:
-            try:
-                data = urlopen(Request(ALT_LOGO_URL.format(icao),
-                                       headers=HEADERS)).read()
-            except HTTPError:
-                pass
-        image = QImage()
-        image.loadFromData(data)
-        pixmap = QPixmap(image)
+        def fetch():
+            for url in [LOGO_URL.format(iata, icao), ALT_LOGO_URL.format(icao)]:
+                try:
+                    with urlopen(Request(url, headers=HEADERS), timeout=10) as response:
+                        return response.read()
+                except (OSError, ValueError):
+                    continue
+            return None
 
-        self.logos[logo] = pixmap
-        self.details.widgets['logo'].setPixmap(pixmap)
+        def display(data):
+            if not data:
+                return
+            image = QImage()
+            if not image.loadFromData(data):
+                return
+            pixmap = QPixmap(image)
+            self.logos[logo] = pixmap
+            if (self.details.widgets['airline'].text() and
+                    self.current_logo == logo):
+                self.details.widgets['logo'].setPixmap(pixmap)
+
+        self.current_logo = logo
+        submit(fetch, display, self.show_error)
 
     def open_search_result(self, result: (BriefFlight, Airport)):
         self.map.focus_on_point(result.lat, result.lon)

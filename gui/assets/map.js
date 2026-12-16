@@ -31,7 +31,7 @@ window.onload = function() {
 
 function initMap() {
     map = new google.maps.Map(document.getElementById('map'), {
-        center: {lat: 56.8454603, lng: 60.6424976},
+        center: {lat: 34.9888, lng: -3.0282},
         zoom: 8,
         disableDefaultUI: true,
         clickableIcons: false,
@@ -45,6 +45,7 @@ function addAircrafts(data) {
         if (aircraftId in newAircrafts) {
             var newAircraft = newAircrafts[aircraftId];
 
+            aircrafts[aircraftId].marker.setPosition({lat: newAircraft.lat, lng: newAircraft.lon});
             aircrafts[aircraftId].track = newAircraft['track'];
             aircrafts[aircraftId].speed = newAircraft['speed'];
             aircrafts[aircraftId].marker.setIcon('icons/' + newAircraft['pic'] + '.png');
@@ -90,7 +91,10 @@ function removeAircraft(id) {
 }
 
 function getBounds() {
-    return map.getBounds();
+    const bounds = map.getBounds();
+    if (!bounds) return null;
+    return {south: bounds.getSouthWest().lat(), west: bounds.getSouthWest().lng(),
+            north: bounds.getNorthEast().lat(), east: bounds.getNorthEast().lng()};
 }
 
 function moveMap(lat, lon) {

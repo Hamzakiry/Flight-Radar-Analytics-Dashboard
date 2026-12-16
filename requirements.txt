@@ -1,4 +1,3 @@
-argparse
-PyQT5
-pyinstaller
-geopy
+PyQt5==5.15.11
+PyQtWebEngine==5.15.7
+pyinstaller>=6,<7

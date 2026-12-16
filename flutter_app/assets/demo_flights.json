@@ -1,0 +1,7 @@
+{"flights":[
+{"id":"demo-1","number":"DEMO101","airline":"Compagnie A (démo)","origin":"ORY","destination":"NDR","status":"Arrivée","aircraft":"A320","latitude":35.65,"longitude":-3.25,"altitudeFt":18000,"speedKt":320,"observedAt":"2026-12-16T10:00:00Z"},
+{"id":"demo-2","number":"DEMO202","airline":"Compagnie B (démo)","origin":"NDR","destination":"BRU","status":"Départ","aircraft":"B738","latitude":35.3,"longitude":-2.6,"altitudeFt":14000,"speedKt":280,"observedAt":"2026-12-16T10:00:00Z"},
+{"id":"demo-3","number":"DEMO303","airline":"Compagnie A (démo)","origin":"AMS","destination":"NDR","status":"Arrivée","aircraft":"B738","latitude":36.3,"longitude":-3.8,"altitudeFt":29000,"speedKt":410,"observedAt":"2026-12-16T10:00:00Z"},
+{"id":"demo-4","number":"DEMO404","airline":"Compagnie C (démo)","origin":"MAD","destination":"CMN","status":"En vol","aircraft":"AT76","latitude":35.7,"longitude":-5.0,"altitudeFt":19000,"speedKt":240,"observedAt":"2026-12-16T10:00:00Z"},
+{"id":"demo-5","number":"DEMO505","airline":"Compagnie B (démo)","origin":"NDR","destination":"BCN","status":"Départ","aircraft":"A320","latitude":35.8,"longitude":-1.5,"altitudeFt":23000,"speedKt":370,"observedAt":"2026-12-16T10:00:00Z"}
+]}
