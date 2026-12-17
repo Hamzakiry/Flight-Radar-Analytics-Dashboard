@@ -2,7 +2,7 @@
 
 Petit projet pédagogique : afficher des vols sur une carte, consulter une liste, rechercher un vol et ouvrir sa fiche.
 
-**Contexte déclaré par Hamza Kiry : stage d’un mois en 2023.** Cette nouvelle version Flutter/Dart a été réalisée après le stage, en décembre 2026. Les captures montrent cette reprise actuelle et ne sont pas des captures historiques du stage.
+**Contexte déclaré par Hamza Kiry : stage d’un mois en août 2024.** Cette nouvelle version Flutter/Dart a été réalisée après le stage, en décembre 2026. Les captures montrent cette reprise actuelle et ne sont pas des captures historiques du stage.
 
 ## Fonctions
 
@@ -64,7 +64,7 @@ flutter build web --web-renderer html --release
 ```
 
 Depuis la racine : `python -m unittest discover -s flightradar/tests -v`.
-Les 15 tests Flutter et les 13 tests Python passent localement. Les tests Flutter couvrent les données OpenSky, les conversions d’unités, les coordonnées manquantes, les quotas, la recherche et la fiche aux largeurs 320, 390 et 1280 pixels. Les tests Python du client préexistant sont indépendants du réseau. Un workflow de vérification est préparé, mais n’a pas été exécuté sur GitHub.
+Les 15 tests Flutter et les 13 tests Python passent localement. Les tests Flutter couvrent les données OpenSky, les conversions d’unités, les coordonnées manquantes, les quotas, la recherche et la fiche aux largeurs 320, 390 et 1280 pixels. Les tests Python du client préexistant sont indépendants du réseau. Le workflow GitHub Actions a également validé les tests Python, les tests Flutter et la compilation web.
 
 ## Version Python conservée
 

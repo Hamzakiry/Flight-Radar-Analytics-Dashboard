@@ -13,4 +13,4 @@ python serve.py
 Android : Java 17 et SDK Android 33 pour la version Flutter 3.13.2 utilisée ici.
 Un APK debug a été compilé, mais aucun essai sur téléphone physique n’a été réalisé.
 
-Cette version est une reprise actuelle après un stage d’un mois en 2023. Le mode principal utilise OpenSky. Le mode Démo est signalé et utilise des vols fictifs. Le fond OpenStreetMap nécessite Internet.
+Cette version est une reprise actuelle après un stage d’un mois en août 2024. Le mode principal utilise OpenSky. Le mode Démo est signalé et utilise des vols fictifs. Le fond OpenStreetMap nécessite Internet.
